@@ -84,7 +84,6 @@ button,input,textarea,select{font:inherit;color:inherit}
 .mini .link{border:2px dashed #14767c;border-radius:14px;padding:12px;background:#fff;font-weight:700;color:#0f5a62;overflow-wrap:anywhere}.mini .big{font-size:25px;font-weight:800;letter-spacing:-.02em;border-left:5px solid var(--gold);padding-left:11px;line-height:1.2}
 .mini .go{margin-top:auto;background:#0f5a62;color:#fff;font-weight:800;text-align:center;border-radius:99px;padding:14px 8px;position:relative}.mini .no{text-align:center;font-weight:700;text-decoration:underline;padding-top:12px}
 .tap{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#ffc861aa}
-.ctl{margin-top:18px;padding-left:20px}
 @media(max-width:940px){.demo{grid-template-columns:minmax(0,1fr)}.stage{order:-1}}
 @media(max-width:560px){.js .stage{grid-template-columns:minmax(0,1fr);max-width:310px}.js .stage>div{grid-area:1/1;transition:opacity .35s,transform .45s var(--ease)}.js .stage>.away{opacity:0;transform:translateX(24px);pointer-events:none}.stage:not(.x){max-width:310px}html:not(.js) .stage{grid-template-columns:minmax(0,1fr)}.caps li{padding-right:12px}}
 

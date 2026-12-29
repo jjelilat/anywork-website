@@ -16,23 +16,19 @@
   }
 
   for (const demo of $$('.demo')) {
-    const caps = $$('.caps li', demo), parts = $$('[data-from],[data-to]', demo), sides = $$('.stage>div', demo), btn = $('.ctl button', demo);
+    const caps = $$('.caps li', demo), parts = $$('[data-from],[data-to]', demo), sides = $$('.stage>div', demo);
     const still = matchMedia('(prefers-reduced-motion:reduce)').matches, last = caps.length;
-    let step = last, timer = 0, seen = false;
+    let step = last, timer = 0;
     const show = n => {
       step = n;
       caps.forEach((c, i) => { c.className = i + 1 === n ? 'now' : i + 1 < n ? 'was' : ''; });
       parts.forEach(p => p.classList.toggle('off', n < (+p.dataset.from || 0) || n > (+p.dataset.to || 99)));
       const customer = n === 3 || n === 4; sides[0].classList.toggle('away', customer); sides[1].classList.toggle('away', !customer);
     };
-    const label = t => { btn.textContent = t; };
-    const stop = () => { clearTimeout(timer); timer = 0; label(step === last ? 'Play again' : 'Continue'); };
-    const run = () => { label('Pause'); timer = setTimeout(() => { show(step + 1); step === last ? stop() : run(); }, step === 1 ? 3200 : 3800); };
-    btn.hidden = false;
-    btn.onclick = () => { if (timer) return stop(); if (step === last) show(1); run(); };
-    if (still) { show(last); label('Play the steps'); continue; }
-    show(1); label('Play');
-    const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting && !seen) { seen = true; run(); watch.disconnect(); } }, { threshold: .35 });
-    watch.observe($('.stage', demo));
+    // Goes round for as long as it is on the screen, and rests longer on the last step.
+    const run = () => { timer = setTimeout(() => { show(step === last ? 1 : step + 1); run(); }, step === 1 ? 3200 : step === last ? 5500 : 3800); };
+    if (still) { show(last); continue; }
+    show(1);
+    new IntersectionObserver(e => { clearTimeout(timer); if (e.at(-1).isIntersecting) run(); }, { threshold: .2 }).observe($('.stage', demo));
   }
 }
