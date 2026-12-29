@@ -11,11 +11,12 @@
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/site.js" defer></script>
 <script src="assets/slip.js" defer></script>
+<script src="assets/book.js" defer></script>
 <script src="assets/examples.js" defer></script>
 <script src="assets/send.js" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to the page</a>
-<div class="bar"><nav class="nav in" aria-label="Main menu"><a class="logo" href="index.html"><img src="assets/img/logo.svg" width="38" height="38" alt="">AnyWork</a><ul class="menu" id="menu"><li class="glide" role="presentation"></li><li><a href="index.html">Home<small>Start here</small></a></li><li><a href="how-it-works.html">How it works<small>See a slip go through WhatsApp</small></a></li><li><a href="trades.html">Trades<small>Plumbers, electricians, painters and more</small></a></li><li><a href="reviews.html">Reviews<small>What people say, and add yours</small></a></li><li><a href="help.html">Help<small>Answers to common questions</small></a></li></ul><a class="btn" href="send.html" aria-current="page">Send a slip</a>
+<div class="bar"><nav class="nav in" aria-label="Main menu"><a class="logo" href="index.html"><img src="assets/img/logo.svg" width="38" height="38" alt="">AnyWork</a><ul class="menu" id="menu"><li class="glide" role="presentation"></li><li><a href="index.html">Home<small>Start here</small></a></li><li><a href="how-it-works.html">How it works<small>See a slip go through WhatsApp</small></a></li><li><a href="trades.html">Trades<small>Plumbers, electricians, painters and more</small></a></li><li><a href="jobs.html">My jobs<small>Who said yes, and who still owes you</small></a></li><li><a href="reviews.html">Reviews<small>What people say, and add yours</small></a></li><li><a href="help.html">Help<small>Answers to common questions</small></a></li></ul><a class="btn" href="send.html" aria-current="page">Send a slip</a>
 <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M4 6h18" stroke="#13282b" stroke-width="3" stroke-linecap="round"/><path d="M4 13h18" stroke="#13282b" stroke-width="3" stroke-linecap="round"/><path d="M4 20h18" stroke="#13282b" stroke-width="3" stroke-linecap="round"/></svg></button></nav></div>
 <header class="top sub" style="padding-bottom:110px"><div class="in"><h1>Send a slip</h1><p>Three short steps. You will see the message before it goes.</p></div></header>
 <main id="main" style="padding:0 var(--pad) clamp(60px,7.5vw,108px);margin-top:-62px"><div class="in make">
@@ -27,6 +28,7 @@
 <div class="steps-go"><button class="btn teal">Next</button></div>
 <div class="eg">Only looking around? <button class="text" type="button" id="eg">Fill it with an example</button></div></form>
 <form id="s2" novalidate hidden><h2 id="h2" tabindex="-1">Who is it between?</h2><p class="lead">This goes at the top of the message.</p>
+<p class="note" id="same" hidden style="margin-bottom:20px"></p>
 <div class="f"><label for="from">Your name</label><input id="from" maxlength="40" autocomplete="name" placeholder="Musa"></div>
 <div class="f"><label for="to">Your customer’s name</label><input id="to" maxlength="40" autocomplete="off" placeholder="Mrs Ade"></div>
 <div class="f"><label for="job">The job <small>(you can leave this empty)</small></label><input id="job" maxlength="60" autocomplete="off" placeholder="bathroom repair"></div>
@@ -36,13 +38,14 @@
 <div id="s3" hidden><h2 id="h3" tabindex="-1"><span id="sendto">Send it</span></h2><p class="lead">Choose one way.</p>
 <div class="way"><h3>On WhatsApp</h3><p>WhatsApp opens with the message ready. You press send.</p><label for="their">Their WhatsApp number</label><input id="their" type="tel" maxlength="20" autocomplete="off" placeholder="0803 123 4567"><p class="err" id="e3" role="alert"></p><a class="btn teal" id="wa" href="#" target="_blank" rel="noopener">Open WhatsApp</a></div>
 <div class="way"><h3>With a link</h3><p>Copy it, then paste it in any chat.</p><div class="linkbox" id="link"></div><button class="btn line" type="button" id="copy">Copy the link</button><p role="status" id="copied" style="margin:10px 0 0;font-weight:700"></p></div>
+<p class="savedline" id="saved" role="status" hidden><span id="savedmsg">Saved in your job book.</span> <a href="jobs.html">See my jobs</a></p>
 <p class="note" id="notlive" hidden>This is the private preview, so the link will not open on another phone yet. It will once the website is live.</p>
 <div class="steps-go" style="margin-top:18px"><a class="text" id="see" href="slip.html">See what they will see</a><button class="text" type="button" id="b3">Go back</button><button class="text" type="button" id="clear">Start a new slip</button></div></div></div>
 <aside class="side" aria-label="How the message will look"><p>How the message will look</p><div class="phone"><div class="glass"><div class="wa"><i id="peerI">Y</i><span id="peer">Your name</span></div><div class="talk"><div class="bub" id="bubble"></div></div></div></div></aside>
 </div></main>
 <footer class="foot"><div class="in"><div class="cols">
 <div><a class="logo" href="index.html"><img src="assets/img/logo.svg" width="38" height="38" alt="">AnyWork</a><p>Agree the price of extra work before you start it. Made for artisans and the people who hire them.</p></div>
-<div><h2>AnyWork</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="send.html">Send a slip</a></li><li><a href="slip.html">See a sample slip</a></li><li><a href="reviews.html">Reviews</a></li></ul></div>
+<div><h2>AnyWork</h2><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="send.html">Send a slip</a></li><li><a href="jobs.html">My jobs</a></li><li><a href="slip.html">See a sample slip</a></li><li><a href="reviews.html">Reviews</a></li></ul></div>
 <div><h2>Who it is for</h2><ul><li><a href="trades.html#plumber">Plumbers</a></li><li><a href="trades.html#electrician">Electricians</a></li><li><a href="trades.html#painter">Painters</a></li><li><a href="trades.html#tiler">Tilers</a></li><li><a href="trades.html#ac-repairer">AC repairers</a></li><li><a href="trades.html#carpenter">Carpenters</a></li></ul></div>
 <div><h2>Help and legal</h2><ul><li><a href="help.html">Help</a></li><li><a href="help.html#contact">Contact</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="terms.html#payments">Payments and refunds</a></li><li><a href="site-map.html">Site map</a></li></ul></div>
 </div><div class="base"><span>Copyright © 2026 AnyWork. All rights reserved.</span><span>Nigeria (English)</span></div></div></footer>

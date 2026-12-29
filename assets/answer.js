@@ -12,7 +12,7 @@
     hero.append(el('b', '', money(extra)));
     box.replaceChildren(el('p', 'who', s.from), el('h1', '', 'Your job needs some extra work'),
       el('p', '', `${s.to ? 'Hello ' + s.to + '. ' : ''}${s.from} has not started this. Please look through it, then answer below.`),
-      AW.rows(s.items), ...(s.why ? [why()] : []), hero, el('p', '', `First price ${money(s.first)}. Whole job, with this: ${money(AW.whole(s))}.`),
+      AW.rows(s.items), ...(s.why ? [why()] : []), hero, el('p', '', `Price agreed before this: ${money(s.first)}. Whole job, with this: ${money(AW.whole(s))}.`),
       button('btn teal', 'Approve ' + money(extra), () => end(1)), button('text', 'Decline', () => end(0)));
     if (moved) focusTop();
   }
@@ -25,7 +25,9 @@
       el('p', '', `One last thing: send your answer, so ${s.from} knows.${s.phone ? ` It goes to the WhatsApp number +${s.phone}. If that is not their number, do not send it.` : ''}`));
     const a = el('a', 'btn teal', 'Send my answer on WhatsApp'), lines = s.items.map(i => i[0]).join(', ');
     a.target = '_blank'; a.rel = 'noopener';
-    a.href = AW.wa(s.phone, yes ? `Hello ${s.from}, I approve the extra ${extra} (${lines}). The whole job is now ${money(AW.whole(s))}. You can start.` : `Hello ${s.from}, I do not approve the extra ${extra} (${lines}). Please do not start it. Let us talk.`);
+    // Lets the artisan put the answer in their job book with one tap. The two amounts show what this customer really saw.
+    const book = s.id && AW.live() ? `\n\nFor ${s.from}: tap this to save my answer in your job book.\n${new URL('jobs.html', location.href).href.split('#')[0]}#${yes ? 'yes' : 'no'}.${s.id}.${AW.extra(s)}.${s.first}` : '';
+    a.href = AW.wa(s.phone, (yes ? `Hello ${s.from}, I approve the extra ${extra} (${lines}). The whole job is now ${money(AW.whole(s))}. You can start.` : `Hello ${s.from}, I do not approve the extra ${extra} (${lines}). Please do not start it. Let us talk.`) + book);
     r.append(a, button('text', 'Change my answer', () => { AW.keep(key, null); ask(true); }));
     box.replaceChildren(r); if (moved) focusTop();
   }

@@ -6,11 +6,13 @@ const AW = {
 
   // The slip travels inside the link, after the #. No server is needed yet.
   pack(s) {
-    const bytes = new TextEncoder().encode(JSON.stringify([1, s.from, s.to, s.job, s.first, s.phone, s.items, s.why || '']));
+    const bytes = new TextEncoder().encode(JSON.stringify([1, s.from, s.to, s.job, s.first, s.phone, s.items, s.why || '', s.id || '']));
     let b = ''; for (const x of bytes) b += String.fromCharCode(x);
     return btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   },
   visible: v => v.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, ''),
+  isId: v => /^[a-z0-9]{10}$/.test(v),
+  num: v => { const n = Number(String(v).replace(/[^\d.]/g, '')); return n > 0 && n <= 1e10 ? Math.round(n) : 0; },
   unpack(code) {
     try {
       const b = atob(code.replace(/-/g, '+').replace(/_/g, '/'));
@@ -18,7 +20,7 @@ const AW = {
       // Hidden characters that reverse text are dropped: they could make a price read backwards.
       const t = (v, n) => AW.visible(String(v ?? '')).replace(/\s+/g, ' ').trim().slice(0, n), ok = n => Number.isInteger(n) && n >= 0 && n <= 1e10;
       const s = { from: t(a[1], 40), to: t(a[2], 40), job: t(a[3], 60), first: a[4], phone: AW.phone(t(a[5], 20)) || '',
-        items: a[6].slice(0, 12).map(i => [t(i[0], 80), i[1]]), why: t(a[7], 160) }; // links made before "why" existed have no a[7]
+        items: a[6].slice(0, 12).map(i => [t(i[0], 80), i[1]]), why: t(a[7], 160), id: AW.isId(a[8]) ? a[8] : '' }; // older links stop at a[6] or a[7]
       return a[0] === 1 && s.from && ok(s.first) && s.items.length && s.items.every(i => i[0] && ok(i[1]) && i[1] > 0) ? s : null;
     } catch { return null; }
   },
